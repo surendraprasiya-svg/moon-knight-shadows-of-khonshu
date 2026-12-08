@@ -2,6 +2,12 @@
 
 A lightweight, browser-playable top-down pixel-art action adventure made with HTML Canvas and plain JavaScript. The 480×320 game view uses crisp nearest-neighbour scaling and works with keyboard, touch, and standard browser gamepads.
 
+## Opening prologue
+
+The game now opens at a desert archaeological dig before Marc reaches Khonshu’s temple. A short jeep arrival scene leads into a rifle tutorial and a fight against five bodyguards. Marc uses the supplied 32×48 mercenary sheets for idle, walk, run, shoot, reload, fall, and crawl animations. Soldiers use the supplied running, firing, reloading, death, and last-stand sheets. Mercenary and soldier bullets each use their own spawn, flight, and impact sheets, with the shared bullet strip for muzzle flashes. Defeated guards stay down with closed eyes after their death animation. The final wounded guard uses the last-stand animation and fires one scripted shot. A fade reveals the aftermath and temple gate. Marc can crawl to the gate and use **ENTER THE GATE** to enter a fixed inner-sanctum scene. Khonshu speaks from his statue and offers a deal. Khonshu’s supplied reference image appears as a four-frame pixel sprite during the acceptance sequence. Every spoken line waits for the player to tap CONTINUE or press Enter; YES and NO appear only after the offer is spoken. Accepting starts a bandage-and-armor transformation before the campaign persona choice. Refusing once prompts a final offer; refusing twice ends the game and offers a full prologue restart.
+
+During the tutorial, use **A / arrow keys** to move, **Space** to fire, and **Shift** to sprint. The rifle automatically reloads after 30 rounds using the supplied reload animation. Touch controls and a gamepad are supported as well.
+
 ## Five-level campaign
 
 1. **Moonlit Dunes** — clear the dune route and face the Jackal Sentinel’s lunging attack.
@@ -10,7 +16,9 @@ A lightweight, browser-playable top-down pixel-art action adventure made with HT
 4. **Tomb of the Forgotten** — uncover a forgotten name and fight the Wraith’s four-bolt burst.
 5. **Eclipse Sanctum** — defeat the Eclipse Herald’s crescent volley and end the lunar mystery.
 
-Each compact arena has a clear open route, a different arrangement of sand, ruins, and landmarks, a group of demons, and a boss that appears after the group is defeated. The boss drops the level key. Mr. Knight must use it at the exit tunnel to continue; Moon Knight can collect the key. Using the final key completes the campaign.
+Each compact, single-screen arena has a clear open route, a different arrangement of sand, ruins, and landmarks, a group of demons, and a boss that appears after the group is defeated. Cursed mummy archers use the supplied 64×64 directional sprite frames for idle, bow attacks, and hit flashes. Their projectiles use the supplied 16-direction arrow strip, and arrow hits play the six-frame impact strip. The boss drops the level key. Mr. Knight must use it at the exit tunnel to continue; Moon Knight can collect the key. Using the final key completes the campaign.
+
+Boss weapons are shown during their attack poses: the Jackal Sentinel uses crescent claws, the Whispering Archivist channels a spirit scroll, the Bronze Spear Warden thrusts a long spear, the Wraith swings a haunted khopesh, and the Eclipse Herald wields an eclipse glaive.
 
 ## Personas and powers
 
@@ -35,7 +43,7 @@ Open `index.html` in a modern browser. If the browser restricts local files, run
 - `index.html` — game view and touch controls.
 - `style.css` — responsive game frame and interface.
 - `game.js` — campaign stages, maps, movement, combat, bosses, keys, and transitions.
-- `sprites/` — hero and demon pixel art.
+- `sprites/` — hero and demon pixel art, including mercenary, soldier, bullet, mummy, arrow, and impact animation sheets.
 
 ## Current limits
 

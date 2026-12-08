@@ -201,7 +201,30 @@
     // Footprints lead from the entrance but leave the transformation patch uncluttered.
     for(let i=0;i<5;i++){const y=307-i*13,spread=25-i*3;pixel(240-spread,y,4,3,'#675640');pixel(240+spread-4,y-5,4,3,'#675640')}
   }
-  function drawKhonshuManifestation(t){if(t<.25)return;const appear=Math.min(1,(t-.25)*.8),bob=Math.round(Math.sin(t*2.5)*2),frame=Math.floor(t*5)%4,x=208,y=34+bob;ctx.globalAlpha=appear*.2;for(let i=0;i<7;i++){const r=3+i*2;pixel(240-r,y+29+i*2,r*2,2,'#7892b7');pixel(240-r,y+111-i*2,r*2,2,'#c6aa66')}ctx.globalAlpha=appear;if(khonshuSpirit.complete&&khonshuSpirit.naturalWidth)ctx.drawImage(khonshuSpirit,frame*64,0,64,112,x,y,64,112);ctx.globalAlpha=1;pixel(232,60,2,2,'#eac66d');pixel(247,60,2,2,'#eac66d')}
+  function drawKhonshuManifestation(t){
+    if(t<.25)return;
+    const appear=Math.min(1,(t-.25)*.8),bob=Math.round(Math.sin(t*1.7)*1),x=240,y=32+bob;
+    ctx.save();ctx.globalAlpha=appear;
+    // A steady, luminous pixel apparition: no old photographic sprite or frame flicker.
+    for(let i=0;i<6;i++){const w=18+i*5;ctx.globalAlpha=appear*(.035+i*.008);pixel(x-w,y+18+i*15,w*2,5,'#a8c7dc')}
+    ctx.globalAlpha=appear;
+    // Crescent staff, outlined in gold and moonlit silver.
+    pixel(x+23,y+12,3,94,'#443d3c');pixel(x+24,y+12,2,91,'#c5b57f');
+    pixel(x+14,y+9,4,13,'#d6d0bb');pixel(x+18,y+2,4,12,'#f0ead8');pixel(x+22,y-3,4,9,'#f0ead8');pixel(x+26,y,4,10,'#e6dfca');pixel(x+30,y+7,4,11,'#c9c3b2');
+    // Tattered dark mantle frames the pale, wrapped body.
+    pixel(x-18,y+39,9,46,'#30364b');pixel(x-22,y+51,7,37,'#48516a');pixel(x+9,y+40,10,45,'#30364b');pixel(x+16,y+54,8,34,'#48516a');
+    // Jackal hood and upright ears.
+    pixel(x-10,y+18,20,22,'#d4d0c3');pixel(x-8,y+20,16,17,'#f0ebdc');pixel(x-9,y+9,5,14,'#b8b6ae');pixel(x+4,y+9,5,14,'#b8b6ae');
+    pixel(x-8,y+25,16,7,'#34394b');pixel(x-5,y+27,3,3,'#f3d98c');pixel(x+3,y+27,3,3,'#f3d98c');pixel(x-2,y+34,4,3,'#8c8277');
+    // Bandage layers and hanging strips stay crisp at the game's native pixel scale.
+    pixel(x-13,y+42,25,34,'#e4e0d3');pixel(x-10,y+45,19,29,'#f4efe0');
+    for(let i=0;i<5;i++){const yy=y+46+i*6;pixel(x-10+(i%2)*2,yy,19,2,i%2?'#b9bbc0':'#d2ccbd');pixel(x-6,yy+2,12,1,'#9ea5b3')}
+    pixel(x-11,y+47,6,17,'#d9d5c8');pixel(x+8,y+47,6,18,'#d9d5c8');pixel(x-15,y+52,5,19,'#eee9dc');pixel(x+13,y+52,5,18,'#eee9dc');
+    pixel(x-10,y+76,8,19,'#dedacc');pixel(x+2,y+76,8,19,'#eee9dc');pixel(x-11,y+93,9,4,'#c1b9a8');pixel(x+2,y+93,9,4,'#c1b9a8');
+    // Subtle halo dots add life without flashing or obscuring the dialogue.
+    ctx.globalAlpha=appear*.72;for(let i=0;i<7;i++){const px=x-30+(i*19%61),py=y+20+(i*23%79);pixel(px,py,2,2,i%2?'#d7c27d':'#b8d2de')}
+    ctx.restore();
+  }
   function drawTransformingMarc(t){
     const x=240,feet=277,clamp=n=>Math.max(0,Math.min(1,n));
     // Bandages uncoil from the floor and rise toward Marc in staggered streams.

@@ -163,29 +163,43 @@
   function drawLastGuardShot(t){const g=guards[4],x=g.x,y=g.y,frame=Math.min(7,Math.floor(t*9)),left=x-24,top=y-48;drawStripFrame(soldierArt.laststand,frame,48,48,50,left,top,48,48,g.face==='left');const dir=g.face==='left'?-1:1,ox=x+dir*21,oy=y-25;if(t>.42&&t<.58)drawMuzzleFlash({x:ox,y:oy,angle:dir<0?Math.PI:0,age:t-.42});if(t>.42&&t<.88){const age=t-.42,q=Math.min(1,age/.32),shot={x:ox+(missionPlayer.x-ox)*q,y:oy+(missionPlayer.y-20-oy)*q,vx:missionPlayer.x-ox,vy:missionPlayer.y-20-oy,originX:ox,originY:oy,age};drawMissionBullet(shot,true)}if(t>.74)drawCombatImpact({x:missionPlayer.x,y:missionPlayer.y-18,age:t-.74,owner:'soldier'});ctx.fillStyle='#f1ead5';ctx.font='8px monospace';ctx.textAlign='center';ctx.fillText('ONE BODYGUARD STIRS',W/2,28)}
   function drawTempleScene(){drawDesertBackdrop();if(templeMapImage.complete&&templeMapImage.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.drawImage(templeMapImage,0,0,384,256,0,0,W,H)}else{pixel(65,55,350,5,'#756448');pixel(81,60,318,7,'#b99a64');pixel(98,67,284,12,'#8e7954');pixel(112,79,256,19,'#473e3b');pixel(128,95,224,118,'#4c4650');pixel(146,103,188,105,'#79684a');pixel(174,116,132,91,'#151a2b');pixel(191,119,98,88,'#080d19');pixel(108,88,24,136,'#c2a56d');pixel(348,88,24,136,'#c2a56d');pixel(100,81,40,10,'#e0c783');pixel(340,81,40,10,'#e0c783');drawKhonshuStatue(120,106);drawKhonshuStatue(360,106)}pixel(0,244,W,76,'#927d55');pixel(0,244,W,4,'#c8a968');for(let y=252;y<H;y+=8)for(let x=0;x<W;x+=8){const n=tileNoise(x/8|0,y/8|0,73);if(n>.38)pixel(x+2+(n*3|0),y+2+(n*3|0),2,2,n>.77?'#d2b477':'#766244');if(n>.94)pixel(x+5,y+1,2,2,'#e0c887')}}
   function drawTempleInterior(){
-    // Blue-gray sandstone chamber with a moon-lit apse and a polished pixel floor.
-    pixel(0,0,W,H,'#111a2d');
-    for(let y=0;y<226;y+=8)for(let x=0;x<W;x+=8){const n=tileNoise(x/8|0,y/8|0,81);pixel(x,y,8,8,n>.58?'#29344b':'#222d42');pixel(x+1,y+1,6,1,n>.7?'#3c4961':'#303b52');if(n>.8)pixel(x+5,y+4,2,2,'#18243a')}
-    // Recessed ceiling, lintels, and carved stone bands.
-    pixel(0,0,W,22,'#121a2c');pixel(0,21,W,7,'#72674f');pixel(0,28,W,3,'#c2a66d');pixel(12,32,456,4,'#53617a');pixel(22,37,436,2,'#a48d62');
-    for(let x=20;x<470;x+=18){pixel(x,31,9,2,'#d3ba7d');pixel(x+2,33,5,2,'#84795e');pixel(x+3,39,2,7,'#c3a96f')}
-    // Deep apse framed by gold-edged pilasters.
-    pixel(150,42,180,145,'#172239');pixel(158,46,164,134,'#38435a');pixel(165,50,150,126,'#242f45');pixel(173,55,134,116,'#111a2c');pixel(178,60,124,103,'#313b50');pixel(184,66,112,96,'#1a263c');pixel(168,50,144,4,'#9a875e');pixel(174,55,132,3,'#d2b675');pixel(180,59,120,3,'#6a7182');pixel(181,62,3,118,'#9b875f');pixel(296,62,3,118,'#9b875f');pixel(188,171,104,3,'#b49a69');
-    pixel(145,46,13,144,'#8d7c5a');pixel(149,47,4,141,'#d0b77c');pixel(322,46,13,144,'#8d7c5a');pixel(327,47,4,141,'#d0b77c');
-    for(let y=54;y<181;y+=16){pixel(151,y,9,2,'#e0c988');pixel(322,y,9,2,'#e0c988');pixel(153,y+4,5,7,'#526079');pixel(324,y+4,5,7,'#526079')}
-    // Moon disk and stepped rays carved above the altar.
-    pixel(218,58,44,3,'#8c7e61');pixel(211,61,58,3,'#d1b675');pixel(207,64,66,4,'#6c7180');pixel(214,68,52,24,'#36435b');pixel(219,70,42,19,'#1c2941');pixel(236,69,8,30,'#29364f');pixel(229,73,22,2,'#b5a16f');pixel(231,77,18,2,'#d0ba7d');drawCrescent(240,80);pixel(229,94,22,2,'#b9a472');pixel(233,98,14,2,'#786b55');
-    // Courses of stone, glyph-like relief blocks, and side alcoves.
-    for(let y=47;y<213;y+=24){pixel(15,y,126,2,'#48546b');pixel(339,y,126,2,'#48546b');for(let x=20;x<140;x+=20){const n=tileNoise(x/8|0,y/8|0,113);pixel(x,y+5,10,12,n>.5?'#586178':'#3b465c');pixel(x+2,y+7,2,8,'#c3a972');pixel(x+6,y+7,2,2,'#d9c48d');pixel(x+5,y+13,4,2,'#8f805f')}for(let x=350;x<465;x+=20){const n=tileNoise(x/8|0,y/8|0,121);pixel(x,y+5,10,12,n>.5?'#586178':'#3b465c');pixel(x+2,y+7,2,8,'#c3a972');pixel(x+6,y+7,2,2,'#d9c48d');pixel(x+5,y+13,4,2,'#8f805f')}}
-    // Four guardian pillars repeat small, sharp carved marks.
-    for(const x of [28,76,376,424]){pixel(x,55,30,156,'#303b51');pixel(x+4,59,22,146,'#536078');pixel(x+7,64,2,135,'#c5ab70');pixel(x+21,64,2,135,'#1b2940');for(let y=72;y<190;y+=20){pixel(x+9,y,12,2,'#d7bd80');pixel(x+11,y+4,8,8,'#414c62');pixel(x+13,y+6,4,4,'#b29a6a')}pixel(x-2,50,34,7,'#a89165');pixel(x-4,194,38,8,'#9c865f')}
-    // Small braziers and offerings add warm accents to the blue chamber.
-    for(const x of [90,390]){ctx.globalAlpha=.08;pixel(x-12,165,46,42,'#e1b75e');ctx.globalAlpha=1;pixel(x,192,22,10,'#5b4c3e');pixel(x+3,189,16,4,'#ac8d57');pixel(x+8,180,6,10,'#443b38');pixel(x+9,175,4,6,'#d9a94f');pixel(x+10,171,2,5,'#ffe6a3');pixel(x+2,204,18,3,'#c2a56c');for(let i=0;i<9;i++){const gx=x-9+(i*7%42),gy=165+(i*17%44);pixel(gx,gy,2,2,i%2?'#65738a':'#c8a75f')}}
-    // Stepped altar stays behind Marc and Khonshu's apparition.
-    pixel(193,177,94,7,'#9b875f');pixel(199,184,82,5,'#d0b375');pixel(205,189,70,11,'#596073');pixel(211,192,58,15,'#323b50');pixel(216,197,48,9,'#b49b67');pixel(222,204,36,6,'#7b684b');pixel(228,210,24,4,'#c2a66e');drawKhonshuStatue(240,170);
-    // Pixel-tiled floor with seams and scattered ritual inlays.
-    pixel(0,226,W,5,'#c0a36c');pixel(0,231,W,89,'#645a4d');for(let y=236;y<H;y+=14){pixel(0,y,W,1,'#8a7957');for(let x=((y/14|0)%2)*18;x<W;x+=36){pixel(x,y+1,1,12,'#423e3c');pixel(x+2,y+2,30,1,'#796a52');const n=tileNoise(x/8|0,y/8|0,143);if(n>.72){pixel(x+10,y+5,3,2,'#baa16d');pixel(x+14,y+5,2,2,'#d4c18a')}}}
-    for(let i=0;i<10;i++){const x=230+(i%2)*9,y=222-i*5;pixel(x,y,3,2,i%3?'#89775a':'#d6ba76')}
+    // Compact handheld composition based on the moon-roofed sanctum reference.
+    pixel(0,0,W,H,'#11182a');
+    // Rear wall in large, readable stone blocks.
+    for(let y=66;y<216;y+=16)for(let x=0;x<W;x+=24){const n=tileNoise(x/8|0,y/8|0,211);pixel(x,y,24,16,n>.55?'#31354a':'#292f43');pixel(x+1,y+1,22,2,'#505168');pixel(x+2,y+13,20,2,'#1c263b');if(n>.61){pixel(x+5,y+5,2,6,'#716654');pixel(x+9,y+5,2,2,'#c1a66e');pixel(x+10,y+9,5,2,'#76694f')}}
+    // High vaulted ceiling, stepped ribs, and a circular opening to the night sky.
+    for(let y=0;y<78;y+=4){const rx=Math.max(158,226-y);for(let x=240-rx;x<240+rx;x+=8){const n=tileNoise(x/8|0,y/4|0,223);pixel(x,y,8,4,n>.68?'#62536a':'#493f58');if((x<95||x>385)&&n>.38)pixel(x+2,y+1,4,2,'#81705f')}}
+    for(let rib=0;rib<5;rib++){for(let j=0;j<28;j++){const t=j/27,spread=35+rib*27,x=240-spread+(rib%2?1:-1)*Math.round(t*18),y=14+Math.round(t*62);pixel(x,y,4,5,rib%2?'#93806b':'#6f5d65');pixel(x+4,y+1,2,3,'#bd9e6a');pixel(480-x-4,y,4,5,rib%2?'#93806b':'#6f5d65');pixel(480-x-8,y+1,2,3,'#bd9e6a')}}
+    for(let y=-34;y<=34;y+=4){const rx=Math.sqrt(Math.max(0,1-(y*y)/(34*34)))*83;pixel(240-rx-5,24+y,Math.ceil(rx*2+10),4,'#766650');pixel(240-rx,24+y,Math.ceil(rx*2),4,'#b49a6c');const inner=Math.max(0,rx-8);pixel(240-inner,24+y,Math.ceil(inner*2),4,'#17243d')}
+    for(let i=0;i<24;i++){const sx=180+(i*37%120),sy=4+(i*19%38);if(Math.abs(sx-240)<72)pixel(sx,sy,2,2,i%4?'#8798b5':'#f0e6bb')}
+    // Silver crescent moon seen through the oculus.
+    pixel(234,7,16,3,'#b7c9d1');pixel(230,10,20,4,'#d6e4dd');pixel(226,14,25,4,'#eff1df');pixel(223,18,29,4,'#e0ebdf');pixel(224,22,27,4,'#bed0d4');pixel(230,26,20,4,'#91a8ba');pixel(238,30,12,3,'#6f849d');pixel(244,13,7,16,'#17243d');pixel(241,10,6,8,'#17243d');pixel(241,24,7,7,'#17243d');
+    // Soft, stepped moonbeam reaches the shrine without smoothing the pixel art.
+    ctx.globalAlpha=.13;for(let y=54;y<188;y+=8){const wide=12+Math.floor((y-54)*.16);pixel(240-wide,y,wide*2,8,'#c5d7df')}ctx.globalAlpha=1;
+    // Deep arched alcove behind the statue.
+    pixel(158,78,164,112,'#766651');pixel(166,74,148,9,'#b59b6b');pixel(174,83,132,101,'#29334a');pixel(182,89,116,94,'#17233a');pixel(190,98,100,82,'#10182b');pixel(197,110,86,70,'#19243a');
+    for(let y=86;y<177;y+=14){pixel(162,y,9,2,'#dbc58e');pixel(309,y,9,2,'#dbc58e');pixel(165,y+3,4,6,'#88795d');pixel(311,y+3,4,6,'#88795d')}
+    // Guardian pillars create strong foreground depth and simple readable carvings.
+    const column=(x,base,w,h,front=false)=>{const top=base-h,cap=Math.max(7,Math.floor(w*.38));pixel(x-4,base-4,w+8,5,'#171d2d');pixel(x-3,top+cap-3,w+6,5,'#8b765b');pixel(x-5,top+cap-8,w+10,6,'#b39464');pixel(x-3,top+cap-13,w+6,6,'#796851');pixel(x+2,top+cap,w-4,h-cap-5,front?'#87745f':'#625a5b');pixel(x+5,top+cap+3,w-10,h-cap-10,front?'#ab916e':'#82735f');pixel(x+7,top+cap+5,2,h-cap-15,'#d4b77a');pixel(x+w-9,top+cap+5,2,h-cap-15,'#504958');for(let yy=top+cap+9;yy<base-10;yy+=18){pixel(x+Math.floor(w*.32),yy,Math.max(4,Math.floor(w*.36)),2,'#4d4a50');pixel(x+Math.floor(w*.38),yy+3,2,6,'#d8bf85');pixel(x+Math.floor(w*.55),yy+4,2,3,'#e3d09e');pixel(x+Math.floor(w*.42),yy+10,Math.max(4,Math.floor(w*.24)),2,'#554b4c')}pixel(x-4,base-7,w+8,4,'#a48a61')};
+    column(13,220,48,157,true);column(99,213,32,126,true);column(349,213,32,126,true);column(419,220,48,157,true);column(151,196,18,88,false);column(311,196,18,88,false);
+    // Braziers sit beside the shrine, away from the clear center stage.
+    for(const x of [79,385]){pixel(x-10,210,22,4,'#36313a');pixel(x-7,204,16,7,'#685443');pixel(x-4,201,10,4,'#b48e56');pixel(x,195,3,6,'#ffe3a0');pixel(x-1,192,5,5,'#db9d4c');pixel(x-14,216,30,3,'#876d4d')}
+    // Large pixel Khonshu statue: jackal hood, wrapped robes, cape, and crescent staff.
+    const sx=240,feet=185;
+    pixel(sx-18,feet-7,36,7,'#8e8b82');pixel(sx-14,feet-11,28,5,'#c4b99b');pixel(sx-10,feet-17,8,11,'#d0c7ad');pixel(sx+2,feet-17,8,11,'#d0c7ad');
+    pixel(sx-23,feet-62,10,45,'#3c4050');pixel(sx+13,feet-62,10,45,'#3c4050');pixel(sx-21,feet-58,7,38,'#95918a');pixel(sx+14,feet-58,7,38,'#95918a');
+    pixel(sx-14,feet-65,28,37,'#b5b1a4');pixel(sx-11,feet-62,22,31,'#d7d1bd');pixel(sx-15,feet-65,30,5,'#666372');
+    for(let i=0;i<5;i++){const yy=feet-61+i*6;pixel(sx-12+(i%2)*2,yy,22,2,i%2?'#f0e9d5':'#8d8c8b');pixel(sx-8,yy+2,16,1,'#666979')}
+    pixel(sx-8,feet-83,16,20,'#4a4b5a');pixel(sx-6,feet-80,12,15,'#ded8c5');pixel(sx-9,feet-91,5,14,'#bcb5a2');pixel(sx+4,feet-91,5,14,'#bcb5a2');pixel(sx-8,feet-77,16,3,'#5c5a66');pixel(sx-2,feet-71,8,9,'#554d4b');pixel(sx+4,feet-69,5,2,'#d0a953');
+    pixel(sx+22,feet-93,3,95,'#82745b');pixel(sx+20,feet-97,7,5,'#d0b375');pixel(sx+14,feet-107,4,13,'#dad4c2');pixel(sx+18,feet-114,4,10,'#e8dfc9');pixel(sx+22,feet-119,4,9,'#e8dfc9');pixel(sx+26,feet-116,4,10,'#e8dfc9');pixel(sx+30,feet-108,4,9,'#d7cfbc');pixel(sx+16,feet-104,14,3,'#a89b7c');
+    // Low sandstone stair and open sand foreground leave Marc a clean transformation stage.
+    pixel(199,189,82,5,'#827055');pixel(204,194,72,5,'#c1a36d');pixel(211,199,58,5,'#867456');pixel(217,204,46,5,'#af9260');pixel(0,211,W,109,'#89704f');pixel(0,211,W,4,'#b89c6a');
+    for(let y=219;y<H;y+=10)for(let x=0;x<W;x+=12){const n=tileNoise(x/8|0,y/8|0,247);if(n>.48)pixel(x+1+(n*7|0),y+2+(n*5|0),2,2,n>.83?'#d4b982':'#6e5d45');if(n>.91)pixel(x+5,y+7,5,1,'#b4996a')}
+    // Shifting sand ridges and carved floor stones frame, but do not cross, Marc's space.
+    for(let i=0;i<8;i++){const y=229+i*11;pixel(0,y,110+i*3,2,i%2?'#a58a5d':'#6e5b44');pixel(480-(110+i*3),y,110+i*3,2,i%2?'#a58a5d':'#6e5b44')}
+    for(let i=0;i<5;i++){const yy=218+i*8,ww=24+i*10;pixel(240-ww,yy,ww*2,4,i%2?'#74664f':'#5e584b');pixel(240-ww+3,yy,ww*2-6,1,'#b39b6d')}
+    // Footprints lead from the entrance but leave the transformation patch uncluttered.
+    for(let i=0;i<5;i++){const y=307-i*13,spread=25-i*3;pixel(240-spread,y,4,3,'#675640');pixel(240+spread-4,y-5,4,3,'#675640')}
   }
   function drawKhonshuManifestation(t){if(t<.25)return;const appear=Math.min(1,(t-.25)*.8),bob=Math.round(Math.sin(t*2.5)*2),frame=Math.floor(t*5)%4,x=208,y=34+bob;ctx.globalAlpha=appear*.2;for(let i=0;i<7;i++){const r=3+i*2;pixel(240-r,y+29+i*2,r*2,2,'#7892b7');pixel(240-r,y+111-i*2,r*2,2,'#c6aa66')}ctx.globalAlpha=appear;if(khonshuSpirit.complete&&khonshuSpirit.naturalWidth)ctx.drawImage(khonshuSpirit,frame*64,0,64,112,x,y,64,112);ctx.globalAlpha=1;pixel(232,60,2,2,'#eac66d');pixel(247,60,2,2,'#eac66d')}
   function drawTransformingMarc(t){

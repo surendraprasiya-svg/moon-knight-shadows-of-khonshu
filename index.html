@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101a31">
+  <title>Moon Knight: Shadows of Khonshu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar"><div><span id="levelLabel" class="eyebrow">LEVEL 1 · MOONLIT DUNES</span><h1>Shadows of Khonshu</h1><span id="personaHint" class="persona-hint">MOON KNIGHT · 9 VITALITY · STRONGER ATTACKS + CRESCENTS</span></div><div class="status"><span>VITALITY</span><div class="health"><i id="healthFill"></i></div><b id="healthText">9 / 9</b></div></header>
+    <section class="screen-wrap" aria-label="Game screen"><canvas id="game" width="480" height="320" aria-label="Top-down pixel art adventure"></canvas><div id="toast" class="toast" aria-live="polite"></div><div id="formPicker" class="form-picker"><b>CHOOSE YOUR PERSONA</b><span class="picker-help">Touch or click to choose · Controller: A = Moon Knight, B = Mr. Knight</span><button data-form="mr">MR. KNIGHT <small>3 vitality · twin batons · investigate</small></button><button data-form="moon">MOON KNIGHT <small>9 vitality · stronger · yellow crescent discs</small></button></div><div id="gameOver" class="game-over"><b>KHONSHU HAS TAKEN MATTERS INTO HIS OWN HANDS</b><span>The Fist of Khonshu hunted every demon down inside the arena.</span><button id="restart">THE LEVEL IS LOST — RESTART</button></div><div class="quest"><b>✦ LEVEL OBJECTIVE</b><span id="questText">Defeat all demons</span></div></section>
+    <section class="help"><span>WASD / ARROWS · MOVE</span><span>SPACE · ATTACK</span><span>R · KHONSHU’S REBUKE</span><span>H · KHONSHU’S BLESSING</span><span id="helpThrow">F · MOON KNIGHT CRESCENTS</span><span>SHIFT · RUN</span><span>E · INVESTIGATE / USE KEY (MR. KNIGHT)</span><span>1 / 2 · SWITCH PERSONA</span><span>GAMEPAD · RB REBUKE / LT BLESSING</span><span>GAMEPAD · A ATTACK / B CRESCENT / X KEY / Y SWITCH</span><span id="gamepadStatus">GAMEPAD · CONNECT TO ENABLE</span></section>
+    <section class="touch" aria-label="Touch controls"><div class="dpad"><button data-dir="up" aria-label="Move up">▲</button><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div><div class="actions"><button id="attackButton" data-action="attack">MOON ATTACK</button><button id="throwButton" data-action="throw">THROW<br>CRESCENT</button><button id="rebukeButton" data-action="rebuke">KHONSHU REBUKE</button><button id="blessingButton" data-action="blessing">KHONSHU BLESSING</button><button id="interactButton" data-action="interact">INVESTIGATE / KEY</button><button data-action="switch">SWITCH<br>HERO</button><button data-action="run">RUN</button></div></section>
+    <footer>Touch, keyboard, or gamepad supported · R rebuke · H blessing · A attack · B crescent · X key · Y switch hero.</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

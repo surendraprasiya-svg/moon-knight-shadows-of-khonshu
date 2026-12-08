@@ -1,41 +1,42 @@
 # Moon Knight: Shadows of Khonshu
 
-A lightweight, browser-playable top-down pixel-art action adventure. It uses HTML Canvas and plain JavaScript, with a 480×320 internal drawing buffer and crisp nearest-neighbour scaling. No build tools or downloads are required.
+A lightweight, browser-playable top-down pixel-art action adventure made with HTML Canvas and plain JavaScript. The 480×320 game view uses crisp nearest-neighbour scaling and works with keyboard, touch, and standard browser gamepads.
 
-## Current playable slice
+## Five-level campaign
 
-- Choose Mr. Knight (3 vitality, weaker baton attacks, and exclusive tunnel key use) or Moon Knight (9 vitality, stronger attacks, and yellow crescent discs).
-- Battle across an open dark-blue and sandstone arena. Each stage has a short exit tunnel; there is no maze. Arenas now use textured night-stone and sand tiles, softer terrain edges, flickering torch pools, and scattered Egyptian ruins.
-- Defeat all demons. The last one drops the level key, which either persona can collect. Switch to Mr. Knight and interact at the tunnel to enter the next stage.
-- Fight Jackal Guardians (melee), Shadow Stalkers (melee and shadow bolts), and Ancient Hunters (melee and thrown spears). Larger, sharper sprites use high-detail crops of the supplied demon artwork, with breathing/scurrying motion, hit sparks, visible melee slashes, ranged windups, and clearer enemy-specific health bars.
-- Both Khonshu powers are available from the first level. Rebuke pulses for 2.5 seconds, damaging and knocking back nearby demons once each, with a 12-second cooldown.
-- Khonshu’s Blessing channels for 2.5 seconds, restores full health once per level, and is interrupted by a hit.
-- At zero vitality, the Fist of Khonshu takes control for a short automatic defeat scene, then the level must be restarted.
-- Keyboard and touchscreen controls are supported.
+1. **Moonlit Dunes** — clear the dune route and face the Jackal Sentinel’s lunging attack.
+2. **Obelisk Way** — follow the whispering obelisks and challenge the Archivist’s shadow-bolt fan.
+3. **Jackal Courtyard** — take on the Bronze Spear Warden and its three-spear volley.
+4. **Tomb of the Forgotten** — uncover a forgotten name and fight the Wraith’s four-bolt burst.
+5. **Eclipse Sanctum** — defeat the Eclipse Herald’s crescent volley and end the lunar mystery.
 
-## Project files
+Each compact arena has a clear open route, a different arrangement of sand, ruins, and landmarks, a group of demons, and a boss that appears after the group is defeated. The boss drops the level key. Mr. Knight must use it at the exit tunnel to continue; Moon Knight can collect the key. Using the final key completes the campaign.
 
-- `index.html` — game screen and touch controls.
-- `style.css` — responsive game frame and interface.
-- `game.js` — arena generation, movement, collision, combat, enemy behavior, keys, and level changes.
-- `sprites/` — player and demon sprites, plus the supplied reference sheets.
+## Personas and powers
 
-## Run on a computer
+- **Mr. Knight** has 3 vitality, weaker baton attacks, and exclusive investigation/key use.
+- **Moon Knight** has 9 vitality, stronger attacks, and yellow crescent discs.
+- **Khonshu’s Rebuke** lasts 2.5 seconds, damages and knocks back nearby enemies, and has a 12-second cooldown.
+- **Khonshu’s Blessing** channels for 2.5 seconds, restores full health once per level, and is interrupted by a hit.
+- At zero vitality, the Fist of Khonshu takes control briefly before the level restarts.
 
-Open `index.html` in a modern browser. For a local web address, run `python3 -m http.server 8000` in this folder and open `http://localhost:8000`.
+## Run locally
 
-## Try it on the Android tablet
-
-The tablet needs to reach the computer serving the game on the same Wi-Fi network. Start the local server on your computer, then open `http://COMPUTER-ADDRESS:8000` in Chrome on the tablet. Touch controls are shown beneath the game and adapt to narrow screens. Static hosting can also provide a bookmarkable public link. The project has no install package or offline service worker.
+Open `index.html` in a modern browser. If the browser restricts local files, run `python3 -m http.server 8000` in this folder and visit `http://localhost:8000`.
 
 ## Controls
 
-- Keyboard: WASD or arrows to move; hold Shift to run; Space or J to attack; F or K throws a yellow disc as Moon Knight; R activates Khonshu’s Rebuke; H activates Khonshu’s Blessing; E or Enter interacts at the exit; 1 / 2 switches personas.
-- Touch: choose a persona, then use the directional pad, Attack, Crescent, Key Gate, Switch Hero, and Run buttons.
-- Standard Bluetooth gamepad: left stick or D-pad moves; A attacks; B throws a crescent; X interacts; Y switches persona; LB runs; RB activates Rebuke; LT activates Blessing. On the opening screen, A selects Moon Knight and B selects Mr. Knight. Use the EvoFox One S Android HID mode for browser controls. Amkette’s guide says to hold A + Home to pair in Android mode; if the browser does not read the buttons, try D-Input (Start + Select), then pair with A + Home. The game shows a connected status when the browser detects the pad. Controller mapping still needs a real tablet test.
+- **Keyboard:** WASD or arrows move; Shift runs; Space or J attacks; F or K throws a crescent as Moon Knight; R activates Rebuke; H activates Blessing; E or Enter investigates, collects keys, and uses the exit; 1 / 2 switches personas.
+- **Touch:** use the on-screen direction pad and action buttons.
+- **Gamepad:** left stick or D-pad moves; A attacks; B throws a crescent; X interacts; Y switches persona; LB runs; RB activates Rebuke; LT activates Blessing. On the persona screen, A chooses Moon Knight and B chooses Mr. Knight. Gamepad behavior still needs a real tablet test.
 
-## Progress
+## Project files
 
-- Complete: pixel-art characters, higher-resolution crisp canvas rendering, open battle arena, four-direction movement, running, camera, collisions, touch, keyboard, and standard gamepad input, character-specific combat, Khonshu’s Rebuke and Blessing with cooldowns and pixel effects, three demon types with melee and ranged attacks, arena-bounded Fist takeover, health, last-demon key drop, Mr. Knight gate use, and repeatable level transitions.
-- Current limits: the arena layout rotates between three visual arrangements; levels increase enemy health gradually. No save system, inventory, sound, or full investigation/mission system yet.
-- Next: tune difficulty and touch controls on the Galaxy Tab, then add story and optional arena discoveries.
+- `index.html` — game view and touch controls.
+- `style.css` — responsive game frame and interface.
+- `game.js` — campaign stages, maps, movement, combat, bosses, keys, and transitions.
+- `sprites/` — hero and demon pixel art.
+
+## Current limits
+
+The five campaign levels, bosses, ending, and transitions are implemented. There is no save system, inventory, music, NPC quest system, or persistent level unlock state yet. Refreshing the page starts a new run at level 1.
